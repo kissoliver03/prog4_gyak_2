@@ -46,4 +46,13 @@ public class PhoneRepository {
         Long newId = idProvider.getNewId();
         return this.storage.put(newId, new Phone(newId, manufacturer, type, imei));
     }
+
+    public Phone update(Phone phone){
+        if (this.storage.get(phone.getId()) != null){
+            return this.storage.put(phone.getId(), phone);
+        }
+        else{
+            throw new RuntimeException("Phone not found with ID: " + phone.getId());
+        }
+    }
 }
