@@ -31,15 +31,15 @@
             </td>
             <td>
                 <form method="post" action="${pageContext.request.contextPath}/delete">
-                    <input type="hidden" name="id" id="deleteid" value="${phone.id}"/>
+                    <input type="hidden" name="deleteid" id="deleteid" value="${phone.id}"/>
                     <input type="submit" value="DELETE"/>
                 </form>
                 <form method="post">
-                    <input type="hidden" name="id" id="favouriteid" value="${phone.id}"/>
+                    <input type="hidden" name="favouriteid" id="favouriteid" value="${phone.id}"/>
                     <input type="submit" value="FAVOURITE"/>
                 </form>
                 <form method="get" action="${pageContext.request.contextPath}/add">
-                    <input type="hidden" name="id" id="updateid" value="${phone.id}"/>
+                    <input type="hidden" name="updateid" id="updateid" value="${phone.id}"/>
                     <input type="submit" value="UPDATE"/>
                 </form>
             </td>

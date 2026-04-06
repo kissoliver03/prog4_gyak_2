@@ -13,7 +13,7 @@ public class DeletePhoneServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Long phoneId = Long.parseLong(req.getParameter("id"));
+        Long phoneId = Long.parseLong(req.getParameter("deleteid"));
         try{
             this.phoneService.deleteById(phoneId);
         }

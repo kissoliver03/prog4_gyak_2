@@ -29,7 +29,7 @@ public class ListPhoneServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String favouriteId = req.getParameter("id");
+        String favouriteId = req.getParameter("favouriteid");
         if(favouriteId != null){
             Cookie cookie = new Cookie("favouriteid", URLEncoder.encode(favouriteId, StandardCharsets.UTF_8));
             resp.addCookie(cookie);

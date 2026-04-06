@@ -16,7 +16,7 @@ public class AddPhoneServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String phoneId = req.getParameter("id");
+        String phoneId = req.getParameter("updateid");
         Phone phone = null;
 
         if(phoneId != null && !phoneId.isEmpty()){
@@ -41,11 +41,11 @@ public class AddPhoneServlet extends HttpServlet {
         String imei = req.getParameter("imei");
 
         try{
-            if(req.getParameter("id") == null || req.getParameter("id").isEmpty()){
+            if(req.getParameter("updateid") == null || req.getParameter("updateid").isEmpty()){
                 this.phoneService.save(null, manufacturer, type, imei);
             }
             else{
-                Long id = Long.parseLong(req.getParameter("id"));
+                Long id = Long.parseLong(req.getParameter("updateid"));
                 this.phoneService.save(id, manufacturer, type, imei);
             }
         }
