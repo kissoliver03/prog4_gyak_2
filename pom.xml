@@ -6,7 +6,8 @@
 
     <groupId>hu.pte.mik.prog4.zh1</groupId>
     <artifactId>second</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>war</packaging>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

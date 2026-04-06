@@ -3,6 +3,8 @@ package hu.pte.mik.prog4.gyakzh1.service;
 import hu.pte.mik.prog4.gyakzh1.model.Phone;
 import hu.pte.mik.prog4.gyakzh1.repository.PhoneRepository;
 
+import java.util.List;
+
 public class PhoneService {
     private final PhoneRepository phoneRepository;
 
@@ -25,5 +27,9 @@ public class PhoneService {
         else{
             return this.phoneRepository.update(new Phone(id, manufacturer, type, imei));
         }
+    }
+
+    public List<Phone> findAll(){
+        return this.phoneRepository.findAll();
     }
 }

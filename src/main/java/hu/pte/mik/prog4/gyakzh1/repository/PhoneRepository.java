@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class PhoneRepository {
-    private static final PhoneRepository INSTANCE = new PhoneRepository();
+    private static PhoneRepository INSTANCE; //lazy init
     private final IdProvider idProvider = IdProvider.getInstance();
 
     private final Map<Long, Phone> storage;
@@ -26,7 +26,10 @@ public class PhoneRepository {
                 .collect(Collectors.toMap(Phone::getId, Function.identity()));
     }
 
-    public static PhoneRepository getInstance(){
+    public static synchronized PhoneRepository getInstance(){ //lazy init
+        if (INSTANCE == null){
+            INSTANCE = new PhoneRepository();
+        }
         return INSTANCE;
     }
 
